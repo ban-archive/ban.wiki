@@ -24,7 +24,7 @@ Ce pas-à-pas est adapté à une machine sous Debian ou Ubuntu Server.
 
 1. Cloner le code source de l'API
 
-        git clone https://github.com/BaseAdresseNationale/ban /srv/ban/src/
+        git clone https://github.com/BaseAdresseNationale/api-gestion /srv/ban/src/
 
     Note: les sources seront dans le dossier /srv/ban/src/
 
