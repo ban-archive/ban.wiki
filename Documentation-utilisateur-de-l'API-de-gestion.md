@@ -20,7 +20,7 @@ Les différentes **versions** successives d'un même objet de la BAN sont conser
 
 Il est aussi possible de valider une version d'un objet en lui mettant un **flag**.
 
-En retour de ces différents requêtes, on obtient un code http et un ou n objets de la BAN en json (cf retour API).
+En retour de ces différents requêtes, on obtient un code http et un ou n objets de la BAN en json (cf retour API). Les routes sont décrites ici: https://api-ban.ign.fr/openapi 
 
 # Obtenir et utiliser un token
 Pour pouvoir utiliser l'API, il faut disposer d'un token, dérivé d'un client_id et d'un secret.
