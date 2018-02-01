@@ -29,7 +29,7 @@ Le client_id et le secret sont créés et fournis par le gestionnaire de la ban.
 
 A partir du client_id et du secret, l'utilisateur obtient un token qui est valable 1 h. Passé cette période, il doit le redemander. Voici la procédure pour obtenir le token : 
 Faire une requête POST avec : 
-- la route suivante : https://api-ban.ign.fr/token/ 
+- la route suivante : https://api-ban.ign.fr/token
 - les paramètres suivants : 
 
 Champs|Clé|Valeur
