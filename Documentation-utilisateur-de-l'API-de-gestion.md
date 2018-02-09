@@ -334,8 +334,7 @@ Chaque sous requête doit contenir la méthode, le path et le corps de la sous-r
 
 Exemple : 
 
-        POST
-        https://api-ban.ign.fr/batch
+	POST https://api-ban.ign.fr/batch
 	corps en json : [{"method":"POST", "path":"/municipality", "body":{"name":"Toto-sur-Seine", "insee":"99999"}},
                          {"method":"DELETE", "path":"/group/ban-group-a83a45832b1047309ac6dcae8f5585e7"}]
 
