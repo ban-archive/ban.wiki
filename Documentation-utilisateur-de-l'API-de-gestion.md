@@ -323,3 +323,19 @@ Le corps de la requête doit contenir le booléen status qui précise si c'est u
 {"status": True}
 
 	https://api-ban.ign.fr/group/ban-group-a83a45832b1047309ac6dcae8f5585e7/versions/4/flag
+
+# Description de la requête BATCH
+
+**POST /batch** : permet une requête par lots, chaque lot pouvant être un POST, PUT, PATCH ou DELETE
+
+Le corps de la requête doit être un tableau de json ou chaque json est une sous-requête.
+
+Chaque sous requête doit contenir la méthode, le path et le corps de la sous-requête si nécessaire.
+
+Exemple : 
+        POST
+        https://api-ban.ign.fr/batch
+	corps en json : [{"method":"POST", "path":"/municipality", "body":{"name":"Toto-sur-Seine", "insee":"99999"}},
+                         {"method":"DELETE", "path":"/group/ban-group-a83a45832b1047309ac6dcae8f5585e7"}]
+
+Crée la municipality Toto-sur-Seine et détruit le group d'identifiant ban-group-a83a45832b1047309ac6dcae8f5585e7
