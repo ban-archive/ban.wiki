@@ -333,6 +333,7 @@ Le corps de la requête doit être un tableau de json ou chaque json est une sou
 Chaque sous requête doit contenir la méthode, le path et le corps de la sous-requête si nécessaire.
 
 Exemple : 
+
         POST
         https://api-ban.ign.fr/batch
 	corps en json : [{"method":"POST", "path":"/municipality", "body":{"name":"Toto-sur-Seine", "insee":"99999"}},
