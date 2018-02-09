@@ -140,6 +140,7 @@ comment|text|Commentaire
 ign|varchar(24)|Identifiant ign
 parent|varchar(50)|Lien vers la position mère
 housenumber|varchar(50)|Lien vers le housenumber
+source_kind|varchar|Type_contributor de la session du created_by
 
 
 ### Exemple 1
