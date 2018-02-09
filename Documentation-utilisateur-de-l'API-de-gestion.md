@@ -39,6 +39,9 @@ Body  |client_id|<xxxxx.....>
 Body  |client_secret|<yyyy.....>
 Body  |grant_type|client_credentials
 Body  |email 	|l'email du client
+Body  |contributor_type| type de contributeur
+
+Le contributor_type peut prendre les valeurs suivantes : ign, laposte, dgfip, osm, sdis, municipal administration
 
 En retour on obtient un json avec le token, comme : 
 ````
