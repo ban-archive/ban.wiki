@@ -54,6 +54,7 @@ name|varchar(200)|Nom
 alias|varchar(255)[]|Autres noms
 code|varchar(255)|Code postal
 municipality|varchar(50)|Lien vers la municipality
+complement|varchar(38)|Nom de l'ancienne commune
 
 Un « HouseNumber » a un « Postcode ». 
 
