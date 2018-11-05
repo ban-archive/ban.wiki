@@ -8,5 +8,3 @@
 #  Documentation administrateur
 * Tutorial d'installation sur un serveur: https://github.com/BaseAdresseNationale/ban/wiki/Tutorial-d'installation-sur-un-serveur-de-production
 
-# Informations diverses
-* Comptes-rendus du projet: https://github.com/BaseAdresseNationale/ban/wiki/Comptes-Rendus-du-projet-BAN 
