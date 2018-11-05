@@ -1,14 +1,18 @@
 # Ne pas modifier les positions des autres sources
--> créer une nouvelle position si une position de notre source n'existe pas
--> modifier si cette position existe
-Ce n'est pas le cas pour housenumber et group où des appariements sont effectués.
+Chaque objet position est décrit entre autres par un champ "source", correspondant à l'organisme ayant créé cette position, par exemple "DGFIP / ETALAB". Seul l'organisme qui a créé une position pourra la modifier. Par exemple, la DGFiP pourra déplacer une position créée par DGFIP / ETALAB.  Si une position de notre source n'existe pas, il faut créer une nouvelle position, qui aura comme source notre organisme.
+
+Ceci n'est pas le cas pour les objets housenumber et group où des appariements sont effectués entre les sources. Ces objets peuvent donc être modifiés par toutes les sources.
 
 # Récupérer l'identifiant BAN avant importation
-Identifiant pour chaque objet de chaque classe
+Il faut récupérer l'identifiant BAN, déterminé pour chaque objet de chaque classe, avant toute importation: cet identifiant est unique, ce qui permet de récupérer les objets modifiés.
+
+# Compléments d'adressage des positions
+Ce sont des champs des objets Position qui permettent de spécifier textuellement les Positions, quand le type de positionnement n'est pas suffisant, par exemple "Entrée A" pour une position de type "Building". Il n'y a pas de règles d'acceptation de ces textes mais il faut bien distinguer un complément d'adressage sur la Position qui affine cette position et un libellé de Group, lui regroupe plusieurs positions, par exemple "résidence des citrons" est valable pour plusieurs adresses regroupée dans un Group résidence.
 
 # Majuscules
 
-# adresses particulières
+
+# Adresses particulières
 Pas d'intégration d'adresses en 0
 
 # Libellés des groupes
