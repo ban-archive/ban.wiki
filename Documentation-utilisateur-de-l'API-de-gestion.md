@@ -1,7 +1,7 @@
 Remarque préalable : tous les exemples donnés sur cette page sont sur des identifiants/objets fictifs et ne sont pas rejouable à l'identique.
 
 # Généralités sur l'API de gestion BAN
-L'url de l'api de gestion de production est https://api-ban.ign.fr/.
+L'url de l'api de gestion de production est https://api-ban.ign.fr/. Celle en qualif est: https://qlf-ban.ign.fr/.
 
 L'API de gestion de la BAN permet de lire / créer / modifier les objets de la Base Adresse Nationale. Les **différentes ressources** disponibles sont décrites sur la page [ressources de l'API](https://github.com/BaseAdresseNationale/ban/wiki/Ressources-de-l%27API-de-gestion). Celles-ci sont soit des municipalities (communes), des postcodes (codes postaux), des groupes (voies/lieux-dits), des housenumbers (numéros dans une voie/lieu-dit) ou des positions (géométries ponctuelles du numéro).
 
@@ -20,16 +20,16 @@ Les différentes **versions** successives d'un même objet de la BAN sont conser
 
 Il est aussi possible de valider une version d'un objet en lui mettant un **flag**.
 
-En retour de ces différents requêtes, on obtient un code http et un ou n objets de la BAN en json (cf retour API). Les routes sont décrites ici: https://api-ban.ign.fr/openapi 
+En retour de ces différents requêtes, on obtient un code http et un ou n objets de la BAN en json (cf retour API). Les routes sont décrites ici: https://api-ban.ign.fr/openapi ou https://qlf-ban.ign.fr/openapi
 
 # Obtenir et utiliser un token
-Pour pouvoir utiliser l'API, il faut disposer d'un token, dérivé d'un client_id et d'un secret.
+Pour pouvoir utiliser l'API, il faut disposer d'un token, dérivé d'un client_id et d'un client_secret.
 
-Le client_id et le secret sont créés et fournis par le gestionnaire de la ban. Ils sont nominati et associés au client. Le gestionnaire configure aussi le profil du client qui contient notamment les droits de l'utilisateur sur les ressources de la BAN (lecture/écriture/modification/suppression).
+Le client_id et le client_secret sont créés et fournis par le gestionnaire de la ban. Ils sont nominatifs et associés au client. Le gestionnaire configure aussi le profil du client qui contient notamment les droits de l'utilisateur sur les ressources de la BAN (lecture/écriture/modification/suppression).
 
-A partir du client_id et du secret, l'utilisateur obtient un token qui est valable 1 h. Passé cette période, il doit le redemander. Voici la procédure pour obtenir le token : 
+A partir du client_id et du client_secret, l'utilisateur obtient un token qui est valable 1 h. Passé cette période, il doit le redemander. Voici la procédure pour obtenir le token : 
 Faire une requête POST avec : 
-- la route suivante : https://api-ban.ign.fr/token
+- la route suivante en prod : https://api-ban.ign.fr/token (ou sur l'instance de qualif https://qlf-ban.ign.fr/token)
 - les paramètres suivants : 
 
 Champs|Clé|Valeur
@@ -41,7 +41,7 @@ Body  |grant_type|client_credentials
 Body  |email 	|l'email du client
 Body  |contributor_type| type de contributeur
 
-Le contributor_type peut prendre les valeurs suivantes : ign, laposte, dgfip, osm, sdis, municipal administration
+Le contributor_type peut prendre les valeurs suivantes : ign, laposte, dgfip, osm, sdis, municipal_administration
 
 En retour on obtient un json avec le token, comme : 
 ````
@@ -317,6 +317,17 @@ On peut réactiver une ressource détruite en faisant un PUT sur cette ressource
 
 **/diff** : permet d'obtenir la liste des opérations ayant créées ou modifiées des objets de la ban.
 Plus exactement, on récupère le type de l'opération, la ressource concernée, un différentiel des anciennes/nouvelles valeurs, l'objet ancien et l'objet nouveau (cf [ressources de l'API](https://github.com/BaseAdresseNationale/ban/wiki/Ressources-de-l%27API-de-gestion) pour plus de détails).
+
+Les champs résultants de la requête diff:
+-	resource : indique la classe modifiée;
+-	resource_id : identifiant ban de la resource modifiée;
+-	diff contient uniquement les champs modifiés, par exemple pour une suppression, new a un status deleted, et pour une création old a un status null;
+-	new contient l’objet après modification;
+-	old contient l’objet avant modification;
+-	le champ modified_by sur l’objet new permet de savoir quel est l’applicatif qui a fait la modification , par exemple le guichet adresse. 
+
+
+
 
 # Description des requêtes FLAG
 
