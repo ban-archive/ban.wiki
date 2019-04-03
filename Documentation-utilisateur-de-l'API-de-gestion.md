@@ -69,13 +69,13 @@ En retour d'une requête de l'API, on obtient :
 - un **code http** indiquant si la requête s'est correctement déroulée ou non :
 	- 200 (Ok : GET, PUT et PATCH)
 	- 201 (Ok : POST)
-        - 204 NO CONTENT (Ok mais pas d'information à renvoyer, notamment pour une requête DELETE)
+	- 204 NO CONTENT (Ok mais pas d'information à renvoyer, notamment pour une requête DELETE)
 	- 302 (Echec : GET, PUT et PATCH si l'identifiant de l'objet n'existe plus) 
 	- 400 (Echec : requête non conforme)
 	- 401 (Echec : pas autorisé)
 	- 404 (Echec : la ressource demandée n'existe pas)
 	- 409 (Echec : conflit lors de la modification de la ressource)
-        - 410 GONE (Echec : le fichier demandé n'existe pas)
+	- 410 GONE (Echec : le fichier demandé n'existe pas)
 	- 422 (Echec : la ressource à créer n'est pas conforme)
 	
 
