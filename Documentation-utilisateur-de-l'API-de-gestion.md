@@ -284,12 +284,17 @@ Les champs suivants sont obligatoires lors des POST :
 - housenumber : parent (lien vers le groupe principal)
 - position : center ou name, kind, positioning, lien vers le house number
 
+D'autres champs peuvent être contraints par des normes et sont recalculés:
+
+- housenumber: cia (concaténation du code insee (5 char)_ du code rivoli de la voie/lieu-dit (4 char)_ du numéro (char extensibles mais sans 0) _ de l’extension de l'adresse)
+
+
 # Description des requêtes PUT
 
  
 **/{ressource}/{id}**: modifie l'objet d'identifiant {id} de la {ressource}. Le corps de la requête doit contenir les différents champs de l'objet à créer : {"champ1":"valeur1","champ2":"valeur2" ... } 
 
-L'objet est entièrement remplacé. Les champs obligatoires du POST sont donc nécessaires.
+L'objet est entièrement remplacé. Les champs obligatoires du POST sont donc nécessaires. Les champs non remplacés contiennent des valeurs null.
 
 
 Cette requête nécessite aussi de passer **un numéro de version**. Celui-ci doit correspondre au numéro de version de l'objet sur le serveur ban + 1 . Si ce numéro n'est pas correct, l'api n'effectuera pas la modification et renverra le code 409 (**conflit**) car la ressource a peut être été modifiée entre temps par un autre utilisateur.   
@@ -301,7 +306,7 @@ Exemple :
 
 # Description des requêtes PATCH
 
-**/{ressource}/{id}** : met à jour un ou plusieurs champs d'un objet de la BAN (cf PUT pour plus de détails). 
+**/{ressource}/{id}** : met à jour un ou plusieurs champs d'un objet de la BAN (cf PUT pour plus de détails). Les champs non remplacés contiennent leurs anciennes valeurs.
 
 Exemple :
 
@@ -323,7 +328,7 @@ Plus exactement, on récupère le type de l'opération, la ressource concernée,
 Les champs résultants de la requête diff:
 -	resource : indique la classe modifiée;
 -	resource_id : identifiant ban de la resource modifiée;
--	diff contient uniquement les champs modifiés, par exemple pour une suppression, new a un status deleted, et pour une création old a un status null;
+-	diff contient uniquement les champs modifiés, par exemple pour une suppression, new a un status deleted, et pour une création old a un status null, et ce pour chaque version de l'objet;
 -	new contient l’objet après modification;
 -	old contient l’objet avant modification;
 -	le champ modified_by sur l’objet new permet de savoir quel est l’applicatif qui a fait la modification , par exemple le guichet adresse. 
