@@ -268,12 +268,12 @@ Ces requêtes permettent d'obtenir les enfants à partir de leur parent :
 
 # Description des requêtes POST
 
-**/{ressource}**: créé un objet de la {ressource}. Le corps de la requête doit contenir les différents champs de l'objet à créer en json: {"champ1":"valeur1","champ2":"valeur2" ... } 
+**POST /{ressource}**: créé un objet de la {ressource}. Le corps de la requête doit contenir les différents champs de l'objet à créer en json: {"champ1":"valeur1","champ2":"valeur2" ... } 
 
 
 Exemple :
 
-	https://api-ban.ign.fr/municipality
+	POST https://api-ban.ign.fr/municipality
 	corps en json : {"insee":"99999","name":"Toto-sur-Seine"}
 
 Les champs suivants sont obligatoires lors des POST :
@@ -292,7 +292,7 @@ D'autres champs peuvent être contraints par des normes et sont recalculés:
 # Description des requêtes PUT
 
  
-**/{ressource}/{id}**: modifie l'objet d'identifiant {id} de la {ressource}. Le corps de la requête doit contenir les différents champs de l'objet à créer : {"champ1":"valeur1","champ2":"valeur2" ... } 
+**PUT /{ressource}/{id}**: modifie l'objet d'identifiant {id} de la {ressource}. Le corps de la requête doit contenir les différents champs de l'objet à créer : {"champ1":"valeur1","champ2":"valeur2" ... } 
 
 L'objet est entièrement remplacé. Les champs obligatoires du POST sont donc nécessaires. Les champs non remplacés contiennent des valeurs null.
 
@@ -301,28 +301,34 @@ Cette requête nécessite aussi de passer **un numéro de version**. Celui-ci do
 
 Exemple :
 
-	https://api-ban.ign.fr/municipality/ban-municipality-6513dabc72ec472abfbdbc52e5bef2d1
+	PUT https://api-ban.ign.fr/municipality/ban-municipality-6513dabc72ec472abfbdbc52e5bef2d1
 	corps en json : {"insee":"99999","name":"Toto-sur-Seine", "version":"2"}
 
 # Description des requêtes PATCH
 
-**/{ressource}/{id}** : met à jour un ou plusieurs champs d'un objet de la BAN (cf PUT pour plus de détails). Les champs non remplacés contiennent leurs anciennes valeurs.
+**PATCH /{ressource}/{id}** : met à jour un ou plusieurs champs d'un objet de la BAN (cf PUT pour plus de détails). Les champs non remplacés contiennent leurs anciennes valeurs.
 
 Exemple :
 
-	https://api-ban.ign.fr/municipality/ban-municipality-6513dabc72ec472abfbdbc52e5bef2d1
+	PATCH https://api-ban.ign.fr/municipality/ban-municipality-6513dabc72ec472abfbdbc52e5bef2d1
 	corps en json : {"name":"Toto-sur-Seine", "version":"3"}
 
 
 # Description des requêtes DELETE
 
-**/{ressource}/{id}** : marque comme détruit l'objet d'identifiant {id} de la ressource {ressource}
+**DELETE /{ressource}/{id}** : marque comme détruit l'objet d'identifiant {id} de la ressource {ressource}. La version détruite doit être précisée dans le corps en json.
+
+Exemple :
+
+	DELETE https://api-ban.ign.fr/housenumber/ban-housenumber-0338ce160a124f8580adc028def6a7e5
+	corps en json : {"version":"2"}
 
 On peut réactiver une ressource détruite en faisant un PUT sur cette ressource.
 
+
 # Description des requêtes DIFF
 
-**/diff** : permet d'obtenir la liste des opérations ayant créées ou modifiées des objets de la ban.
+**GET /diff** : permet d'obtenir la liste des opérations ayant créées ou modifiées des objets de la ban.
 Plus exactement, on récupère le type de l'opération, la ressource concernée, un différentiel des anciennes/nouvelles valeurs, l'objet ancien et l'objet nouveau (cf [ressources de l'API](https://github.com/BaseAdresseNationale/ban/wiki/Ressources-de-l%27API-de-gestion) pour plus de détails).
 
 Les champs résultants de la requête diff:
@@ -333,17 +339,22 @@ Les champs résultants de la requête diff:
 -	old contient l’objet avant modification;
 -	le champ modified_by sur l’objet new permet de savoir quel est l’applicatif qui a fait la modification , par exemple le guichet adresse. 
 
+Exemple :
 
+     GET https://api-ban.ign.fr/diff?increment=4742000
 
 
 # Description des requêtes FLAG
 
-**/{ressource}/{id}/versions/{version}/flag** : valide ou enlève la validation de la version {version} de l'objet {id}.
+requête **POST /{ressource}/{id}/versions/{version}/flag** : valide ou enlève la validation de la version {version} de l'objet {id}.
 
-Le corps de la requête doit contenir le booléen status qui précise si c'est une validation ou le contraire :
+Le corps de la requête doit contenir, en plus des champs obligatoires des requêtes POST de l'objet, le booléen status qui précise si c'est une validation ou le contraire :
 {"status": True}
 
-	https://api-ban.ign.fr/group/ban-group-a83a45832b1047309ac6dcae8f5585e7/versions/4/flag
+Exemple :
+
+	POST https://api-ban.ign.fr/group/ban-group-a83a45832b1047309ac6dcae8f5585e7/versions/4/flag
+
 
 # Description de la requête BATCH
 
