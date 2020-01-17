@@ -177,9 +177,27 @@ Remarques préalables:
 
 	https://api-ban.ign.fr/municipality/ban-municipality-6513dabc72ec472abfbdbc52e5bef2d1
 
-**/{ressource}/{champ}:{valeur}** : renvoie l'object de la {ressource} ayant l'attribut {champ}={valeur}. Ne fonctionne que si le {champ} est un identifiant.
+**/{ressource}/{champ}:{valeur}** : renvoie l'objet de la {ressource} ayant l'attribut {champ}={valeur}. Ne fonctionne que si le {champ} est un identifiant.
 
 	https://api-ban.ign.fr/municipality/insee:24335
+
+Quel que soit l'objet, on peut requêter sur plusieurs champs avec &:
+
+       https://api-ban.ign.fr/housenumber?parent=mon_id_group&number=mon_num&ordinal=mon_ordinal
+
+Pour les voies, il existe une requête GET floue, pour chercher les noms de voies approchant, selon différentes méthodes de gestion des caractères (majuscules, accentuation...) qui sont paramétrée avec l'attribut "searchType". Les valeurs possibles pour searchType sont:
+* strict: recherche stricte du nom donné
+* case: recherche à la casse près
+* abbrev: à l'abréviation près + désaccentuation
+* libelle: recherche avec le mot directeur + désaccentuation
+* ponctuation: recherche avec désaccentuation
+* approx: recherche selon distance de levenshtein (score <= 2)
+
+Par exemple:
+
+     https://api-ban.ign.fr/group?municipality=mon_id_mun&searchType=case&searchName=mon%nom%de%voie
+
+
 
 ## Affichage des objets liés
 
