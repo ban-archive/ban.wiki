@@ -164,12 +164,12 @@ Remarques préalables:
 	https://api-ban.ign.fr/municipality?fields=insee,name
 
 **&** : ajoute une condition
-+ pour n'afficher que les 5 premiers résultats:
++ pour n'afficher que les 5 premiers résultats
 
 	https://api-ban.ign.fr/municipality?fields=insee&limit=5
 
 
-+ pour afficher aussi les objets détruits:
++ pour afficher aussi les objets détruits
 
 	https://api-ban.ign.fr/municipality?fields=insee&limit=5&deleted=true
 
