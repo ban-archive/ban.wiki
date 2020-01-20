@@ -164,8 +164,11 @@ Remarques préalables:
 	https://api-ban.ign.fr/municipality?fields=insee,name
 
 **&** : ajoute une condition
-
+Et pour n'afficher que les 5 premiers résultats:
 	https://api-ban.ign.fr/municipality?fields=insee&limit=5
+
+Et pour afficher aussi les objets détruits:
+        https://api-ban.ign.fr/municipality?fields=insee&limit=5&deleted=true
 
 **/housenumber?west={lon1}&south={lat1}&east={lon2}&north={lat2}** : renvoie les 20 premiers housenumbers dans la boîte englobante (lon1, lat1, lon2, lat2 en WGS84). On peut obtenir plus d'objets en jouant sur le paramètre limit.
 
@@ -341,7 +344,7 @@ Exemple :
 	DELETE https://api-ban.ign.fr/housenumber/ban-housenumber-0338ce160a124f8580adc028def6a7e5
 	corps en json : {"version":"2"}
 
-On peut réactiver une ressource détruite en faisant un PUT sur cette ressource.
+On peut réactiver une ressource détruite par une requête PUT sur cette ressource, avec les mêmes champs que précédemment, en rajoutant une version.
 
 
 # Description des requêtes DIFF
