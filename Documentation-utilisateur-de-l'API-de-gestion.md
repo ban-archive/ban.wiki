@@ -166,11 +166,11 @@ Remarques préalables:
 **&** : ajoute une condition
 + pour n'afficher que les 5 premiers résultats:
 
-	https://api-ban.ign.fr/municipality?fields=insee&limit=5
+	 https://api-ban.ign.fr/municipality?fields=insee&limit=5
 
 + pour afficher aussi les objets détruits:
 
-        https://api-ban.ign.fr/municipality?fields=insee&limit=5&deleted=true
+         https://api-ban.ign.fr/municipality?fields=insee&limit=5&deleted=true
 
 **/housenumber?west={lon1}&south={lat1}&east={lon2}&north={lat2}** : renvoie les 20 premiers housenumbers dans la boîte englobante (lon1, lat1, lon2, lat2 en WGS84). On peut obtenir plus d'objets en jouant sur le paramètre limit.
 
