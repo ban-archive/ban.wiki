@@ -254,7 +254,7 @@ Quelques exemples:
 			}
 	}
 
-# GET sur les objets liés
+## GET sur les objets liés
 
 Ces requêtes permettent d'obtenir les enfants à partir de leur parent :
 
@@ -280,7 +280,7 @@ Ces requêtes permettent d'obtenir les enfants à partir de leur parent :
 
 **/position?housenumber={champ}:{valeur}** : renvoie les positions liées au housenumber ayant le {champ}={valeur}
 
-# GET sur les versions
+## GET sur les versions
 
 **/{ressource}/{id}/versions** : renvoie les versions de l'objet d'identifiant {id} de la {ressource} 
 
@@ -289,6 +289,10 @@ Ces requêtes permettent d'obtenir les enfants à partir de leur parent :
 **/{ressource}/{id}/versions/{version}** : renvoie la version {version} de l'objet ayant l'identifiant {id} de la ressource {ressource}
 
 	https://api-ban.ign.fr/municipality/ban-municipality-6513dabc72ec472abfbdbc52e5bef2d1/version/1
+
+
+
+
 
 # Description des requêtes POST
 
@@ -311,6 +315,7 @@ Les champs suivants sont obligatoires lors des POST :
 D'autres champs peuvent être contraints par des normes et sont recalculés:
 
 - housenumber: cia (concaténation du code insee (5 char)_ du code rivoli de la voie/lieu-dit (4 char)_ du numéro (char extensibles mais sans 0) _ de l’extension de l'adresse)
+
 
 
 # Description des requêtes PUT
@@ -395,3 +400,20 @@ Exemple :
                          {"method":"DELETE", "path":"/group/ban-group-a83a45832b1047309ac6dcae8f5585e7"}]
 
 Crée la municipality Toto-sur-Seine et détruit le group d'identifiant ban-group-a83a45832b1047309ac6dcae8f5585e7
+
+# Description des requêtes ANOMALY
+
+GET **/anomaly** : renvoie les 20 premières anomalies.
+
+Fonctionne comme pour une ressource normale avec les filtres offset et limit, ainsi que les filtres spécifiques: le filtre kind pour récupérer les 20 premières anomalies d'un type donné et le filtre insee pour filtrer sur la commune.
+Pour le moment, seul le type d'anomalies 'position_pile' est rempli. A terme, il y en aura d'autres: group_kind,  group_name_format, housenumber_without_postcode ou housenumber_number_null.		
+Ici, le type 'position_pile' cherche à identifier les piles d'adresses: les housenumber de numéros différents mais localisés au même endroit.
+
+Pour voir une anomalie avec un identifiant:
+	GET https://api-ban.ign.fr/anomaly/anomaly_ban_id
+
+Pour la supprimer (avec des droits de contributeurs de type anomaly_write):
+	DELETE https://api-ban.ign.fr/anomaly/anomaly_ban_id
+
+Pour la modifier (avec des droits de contributeurs de type anomaly_write):
+	PATCH https://api-ban.ign.fr/anomaly/anomaly_ban_id
