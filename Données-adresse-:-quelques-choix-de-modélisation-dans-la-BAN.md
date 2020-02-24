@@ -8,7 +8,15 @@ Les adresses sont également décrites par plusieurs sources, selon les organism
 
 # Le groupe d'adresses
 Les adresses sont groupées selon des ensembles: rues, lieux-dits ou même résidence.
-Dans la BAN, ces groupes d'adresse sont référencés dans la classe Group, qui contient plusieurs adresses sémantiques, soit Housenumber. 
+Dans la BAN, ces groupes d'adresses sont référencés dans la classe Group, qui contient plusieurs adresses sémantiques, des Housenumber. 
+
+# Les libellés des groupes d'adresses
+Les noms des groupes ont une graphie hétérogène:
+* majuscules désaccentuées abrégées.
+* majuscules désaccentuées non abrégées.
+* minuscules accentuées capitalisées. 
+Cette différence vient de l'initialisation de données, qui provient de producteurs de données différents (IGN, La Poste, DGFiP).
+Les contributeurs doivent eux-mêmes modifier la graphie pour la rendre homogène et de bonne qualité: minuscules accentuées capitalisées > majuscules désaccentuées non abrégées > majuscules désaccentuées abrégées.
 
 # Le coup de tampon / le flag
 
