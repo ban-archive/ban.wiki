@@ -9,11 +9,9 @@ Il faut récupérer l'identifiant BAN, déterminé pour chaque objet de chaque c
 # Compléments d'adressage des positions
 Ce sont des champs des objets Position qui permettent de spécifier textuellement les Positions, quand le type de positionnement n'est pas suffisant, par exemple "Entrée A" pour une position de type "Building". Il n'y a pas de règles d'acceptation de ces textes mais il faut bien distinguer un complément d'adressage sur la Position qui affine cette position et un libellé de Group, lui regroupe plusieurs positions, par exemple "résidence des citrons" est valable pour plusieurs adresses regroupée dans un Group résidence.
 
-# Majuscules
-
+# Graphie des groupes d'adresses
+Créer des groupes d'adresses avec un libellé ou modifier les libellés par un nom en minuscules accentuées capitalisées. De cette façon, les noms en majuscule, de moins bonne qualité, disparaîtront progressivement.
 
 # Adresses particulières
 Pas d'intégration d'adresses en 0
-
-# Libellés des groupes
 
