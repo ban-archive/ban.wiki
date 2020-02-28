@@ -201,7 +201,18 @@ Pour les voies, il existe une requête GET floue, pour chercher les noms de voie
 
 Par exemple:
 
-     https://api-ban.ign.fr/group?municipality=mon_id_mun&searchType=case&searchName=mon%nom%de%voie
+     https://api-ban.ign.fr/group?municipality=mon_id_mun&searchType=libelle&searchName=monmotdirecteur
+
+Si le nom cherché contient plusieurs mots, utiliser des %20 à la place des espaces.
+
+Par exemples:
+      https://api-ban.ign.fr/group?municipality=insee:87047&searchName=ROUTE%20DE%20CHABANNES&searchType=case
+renvoie tous les groups de nom ROUTE DE CHABANNES (searchType case)
+
+      https://api-ban.ign.fr/group?municipality=insee:87047&searchName=ROUTE%20DE%20CHABANNES&searchType=libelle
+renvoie tous les groups de nom, MOULIN DE CHABANNES, RTE DE CHABANNES ou ROUTE DE CHABANNES (searchType libelle)
+
+
 
 
 
