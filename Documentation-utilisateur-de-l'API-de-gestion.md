@@ -309,6 +309,8 @@ Ces requêtes permettent d'obtenir les enfants à partir de leur parent :
 
 **POST /{ressource}**: créé un objet de la {ressource}. Le corps de la requête doit contenir les différents champs de l'objet à créer en json: {"champ1":"valeur1","champ2":"valeur2" ... } 
 
+Le header doit donc obligatoirement contenir la valeur "application/json" pour la clé Content-Type.
+
 
 Exemple :
 
